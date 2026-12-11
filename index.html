@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>De Marathon à Rome</title>
+<meta name="claude:search" content="Parcours d'apprentissage interactif en forme de voyage en bateau, de Marathon à Rome, pour réviser le chapitre d'histoire de seconde « Méditerranée antique : les empreintes grecques et romaines » : la cité, la démocratie athénienne et ses limites, l'Empire romain et la romanisation. Six escales (Athènes, Salamine, Le Pirée, Délos, Syracuse, Ostie) avec paysage dessiné, leçon, quatre épreuves selon Bloom et une récompense : blague, memory grec, alphabet grec, code de César. Plan, frises, défi final et diplôme à Rome.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: un carnet de voyage d'élève, enjoué mais clair, qui vouvoie.
+   IDEA: une carte routière romaine (façon table de Peutinger) : chaque relais de la voie est une sous-partie de la fiche.
+   PICTURE: la carte de Lugdunum à Roma avec le voyageur ; chaque étape s'ouvre sur un paysage romain stylisé.
+   COLOUR and TYPE: rouge pompéien, terre ocre, mer turquoise, or pour la réussite ; Cinzel + Source Sans 3.
+   LAYOUT: sur ordinateur, un seul écran sans défilement : colonne rouge (titre, carte, jauge) à gauche, étape à droite. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141118);--ink:light-dark(#1f1a24,#f1ece6);--mut:light-dark(#5d5663,#b7aebd);--red:light-dark(#9e2a2b,#7d1f22);--hi:light-dark(#9e2a2b,#f08b80);--gold:#e2a72e;--card:light-dark(#f4f3f6,#211d27);--line:light-dark(#dcd8df,#3a3441);--ok:light-dark(#22784a,#5fcf8f);--ko:light-dark(#b9322a,#ff7b6e);--land:light-dark(#f1e2c2,#3a3226);--sea:light-dark(#3f93a3,#1d4f5a);--mtn:light-dark(#b9a585,#6d5f4b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:16px}
+@media (min-width:900px){html{font-size:clamp(13.5px,2.25vh,17px)}}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.45 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cinzel,Georgia,serif;line-height:1.1;text-wrap:balance;margin:0}
+button,select,input{font:inherit;color:inherit}
+button{min-height:2.5rem;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:.35rem .9rem;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.pri{background:var(--red);color:#fff;border-color:var(--red);font-weight:700}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (min-width:900px){body{display:grid;grid-template-columns:minmax(380px,40%) minmax(0,1fr);height:100vh;height:100dvh;overflow:hidden}}
+</style>
+</head>
+<body>
+
+<style>
+.side{background:var(--red);color:#fff;padding:clamp(14px,2.6vh,28px) clamp(16px,2vw,28px);display:flex;flex-direction:column;gap:clamp(8px,1.4vh,14px)}
+@media (min-width:900px){.side{height:100vh;height:100dvh;overflow:hidden}}
+.side h1{font-size:clamp(1.6rem,3.6vh,2.4rem)}
+.side p{margin:0;opacity:.92}
+.mapw{border-radius:14px;overflow-x:auto;background:var(--land);box-shadow:0 8px 24px rgba(0,0,0,.25);flex:none}
+.mapw svg{display:block;width:100%;height:auto}
+@media (max-width:899px){.mapw svg{min-width:640px}}
+.mapw text{font-family:Cinzel,Georgia,serif;font-weight:700}
+.nd{cursor:pointer}.nd.lock{cursor:not-allowed}
+.nd:hover circle.c,.nd:focus circle.c{stroke-width:5}
+.trav{animation:hop .9s ease-out}
+@keyframes hop{from{transform:translateY(-14px);opacity:0}to{transform:none;opacity:1}}
+.hint{font-size:.85rem;opacity:.85}
+.gauge .lab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-weight:700;margin-bottom:5px;font-size:.92rem}
+.gauge .pct{font-family:Cinzel,Georgia,serif;font-size:1.3rem;color:var(--gold)}
+.gauge .bar{height:14px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.25)}
+.gauge .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#c98a17,#f2c14e);transition:width .6s ease}
+.tools{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.8rem;opacity:.9}
+.tools input{font-size:16px;min-height:2.2rem;border-radius:8px;border:0;padding:2px 8px;width:7.5rem;color:#1f1a24;background:#fff}
+.tools button{min-height:2.2rem;background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.4);color:#fff;font-size:.8rem}
+.credits{font-size:.72rem;opacity:.75;margin:0}
+</style>
+<aside class="side">
+ <h1>De Marathon à Rome</h1>
+ <p>Traversez la Méditerranée antique, de la Grèce jusqu'à Rome. À chaque escale, une partie du chapitre à maîtriser, puis une récompense. Cliquez sur une escale de la carte pour l'ouvrir.</p>
+ <div class="mapw"><svg id="map" viewBox="0 0 1000 520" role="img" aria-label="Carte du voyage de Marathon à Rome"></svg></div>
+ <div class="gauge" id="gauge" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-label="Avancée du voyage"></div>
+ <div class="tools"><label for="tc">Code enseignant</label><input id="tc" autocomplete="off"><button id="tcb">Valider</button><button id="rst">Recommencer le voyage</button><span id="fm"></span></div>
+ <p class="credits">Progression enregistrée dans ce navigateur. Images : Wikimedia Commons, crédits sous chaque image.</p>
+</aside>
+
+<style>
+main{position:relative;overflow:hidden}
+.stage{position:relative;min-height:100%;display:flex;flex-direction:column}
+@media (min-width:900px){main{height:100vh;height:100dvh}.stage{height:100%}}
+.scene{position:absolute;inset:0 0 auto 0;height:44%;min-height:220px;overflow:hidden}
+.scene svg{width:100%;height:100%;display:block}
+.scene::after{content:"";position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,var(--bg))}
+.inner{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;min-height:0;width:100%;max-width:980px;margin:0 auto;padding:clamp(70px,13vh,130px) clamp(14px,2.4vw,32px) clamp(12px,2.4vh,24px);gap:clamp(6px,1.2vh,12px)}
+.head{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(4px);border-radius:14px;padding:.6rem 1.1rem;box-shadow:0 6px 20px rgba(0,0,0,.12);flex:none}
+.kick{color:var(--hi);font-weight:700;margin:0;font-size:.9rem}
+.head h2{font-size:clamp(1.3rem,3.4vh,2rem)}
+.head .part{margin:2px 0 0;color:var(--mut);font-size:.88rem}
+.steps{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.steps button{font-size:.92rem}
+.steps button.on{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);font-weight:700}
+.steps .rwt{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 18%,var(--bg))}
+.steps .rwt.on{box-shadow:inset 0 0 0 2px var(--gold)}
+.note{color:var(--mut);font-size:.88rem;margin:0 0 .5rem}
+.work{flex:1;min-height:0;background:var(--card);border-radius:14px;padding:clamp(10px,2vh,20px) clamp(14px,1.8vw,24px);display:flex;flex-direction:column;overflow:auto}
+.work b{color:var(--hi);transition:filter .2s}
+.hide b{filter:blur(6px);cursor:pointer;background:var(--line);border-radius:4px}
+.hide b.seen{filter:none;background:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:.7rem;align-items:center}
+.lire{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(12px,1.6vw,22px);flex:1;min-height:0}
+.lire figure{margin:0;display:flex;flex-direction:column;min-height:0}
+.lire figure img{width:100%;flex:1;min-height:0;max-height:100%;object-fit:cover;border-radius:10px;display:block;background:var(--line)}
+.lire figure.tall img{object-fit:contain;background:var(--bg)}
+figcaption{font-size:.75rem;color:var(--mut);margin-top:4px;line-height:1.3}
+figcaption a{color:inherit}
+.lire ul{margin:0;padding-left:1.1em;font-size:.98rem}.lire.dense ul{font-size:.9rem;line-height:1.36}.lire.dense li{margin-bottom:.3em}.lire li{margin:0 0 .45em}
+.lire.solo{grid-template-columns:1fr}.lire.solo ul{font-size:1.02rem;max-width:62rem}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:.5rem}.grid2 label{display:flex;flex-direction:column;gap:4px}
+@media (max-width:899px){.lire{grid-template-columns:1fr}.lire figure img{max-height:240px}}
+.gap{line-height:2.5;font-size:1.02rem}
+.gap select{font-size:16px;min-height:2.1rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 4px;margin:0 2px}
+.good{border-color:var(--ok)!important;box-shadow:0 0 0 2px var(--ok)!important}
+.bad{border-color:var(--ko)!important;box-shadow:0 0 0 2px var(--ko)!important}
+.qn{font-size:.85rem;color:var(--mut);font-weight:700;margin:0}
+.qq{font-size:1.15rem;font-weight:700;margin:.3rem 0 .8rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (max-width:640px){.opts{grid-template-columns:1fr}}
+.opts button{text-align:left;background:var(--bg);min-height:3rem}
+.dots{display:flex;gap:6px;margin-top:.6rem}.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}.dots i.g{background:var(--ok)}.dots i.b{background:var(--ko)}.dots i.c{outline:2px solid var(--gold)}
+.msg{font-weight:700;margin:.5rem 0 0}.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+.list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.list.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:640px){.list.two{grid-template-columns:1fr}}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px 8px;min-height:2.4rem}
+.list li.cl{grid-template-columns:auto minmax(0,1fr)}
+.list select{font-size:15px;min-height:2rem;border-radius:8px;border:1px solid var(--line);background:var(--card);padding:0 4px;max-width:14rem}
+.list.tight{gap:3px}.list.tight li{min-height:1.85rem;padding:1px 8px}.list.tight button,.list.tight select{min-height:1.65rem}.list.tight .mv button{padding:0 .6rem}
+.mv{display:flex;gap:4px}.mv button{padding:0 .7rem;min-height:2rem}
+.yr{font-weight:700;color:var(--mut);white-space:nowrap}
+.joke{font-size:1.25rem;font-weight:600;margin:.3rem 0 .8rem}
+.chute{font-size:1.15rem;margin-top:.6rem}
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.mem button{min-height:clamp(42px,7vh,64px);font-weight:700;background:var(--red);color:#fff;border:0}
+.mem button.up{background:var(--bg);color:var(--ink);border:2px solid var(--gold)}
+.mem button.ok{background:var(--gold);color:#3a2600}
+.num{width:6rem;font-size:16px;min-height:2rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 6px}
+.txt{width:100%;font-size:16px;min-height:2.5rem;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:4px 10px;text-transform:uppercase}
+.code{font-family:ui-monospace,monospace;font-size:.85rem;overflow-x:auto;white-space:nowrap;background:var(--bg);border-radius:8px;padding:6px 10px;line-height:1.7}
+.secret{font-family:Cinzel,Georgia,serif;font-size:1.35rem;letter-spacing:2px;color:var(--hi);overflow-wrap:anywhere;margin:.4rem 0}
+.rwh{font-family:Cinzel,Georgia,serif;font-size:1.25rem;margin:0 0 .3rem}
+.sub{display:flex;gap:6px;flex-wrap:wrap;flex:none}
+.sub button.on{background:var(--red);color:#fff;border-color:var(--red)}
+.dipl{text-align:center;border:5px double var(--gold);border-radius:12px;padding:clamp(10px,2vh,22px) 14px;background:var(--bg)}
+.dipl .big{font-family:Cinzel,Georgia,serif;font-size:clamp(1.6rem,4.5vh,2.6rem);color:var(--hi);margin:.2rem 0}
+.score{font-family:Cinzel,Georgia,serif;font-size:clamp(2.4rem,7vh,4rem);color:var(--hi);margin:0}
+.flash{margin:0;font-weight:700;color:var(--ko);background:var(--bg);border-radius:10px;padding:.4rem .8rem;flex:none}
+.cols{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;flex:1;min-height:0}
+@media (max-width:899px){.cols{grid-template-columns:1fr}}
+</style>
+<main id="view"></main>
+
+<script>
+{
+const S=[
+{id:'I.A',part:'I',t:'Définir une cité : l\'exemple d\'Athènes',
+pts:['Une **cité** est une communauté **indépendante** : elle **se gouverne elle-même**.','Un **territoire** : une **ville** (centre urbain) et des **campagnes** (terres cultivées).','Une **population** : des **personnes libres**, dont les **citoyens**, et des **esclaves**.','Des **institutions politiques** : des **assemblées** qui votent les lois, sa propre **monnaie**, sa propre **armée**.','Une **culture commune** : une **langue**, des **dieux protecteurs**, des **mythes fondateurs**.','**Athènes** au IVe siècle av. J.-C. : environ **2 500 km²** et **340 000 habitants**, à peu près la population de l\'Aube. **Rome** au Ve siècle av. J.-C. a pratiquement la même taille.'],
+gap:'Une cité est {indépendante} : elle se gouverne elle-même. Elle possède un {territoire}, formé d\'une ville et de {campagnes}, une population de personnes libres, dont les {citoyens}, et d\'{esclaves}, des {institutions} politiques et une {culture} commune.',
+q:[['Quels sont les trois principaux éléments qui constituent une cité antique ?',['Un territoire, une population et des institutions politiques','Un roi, une armée et des esclaves','Une monnaie, une vue sur la mer et des mythes fondateurs','Un sénat, une assemblée et un palais']],['Pourquoi dit-on qu\'une cité est indépendante ?',['Elle se gouverne elle-même, avec ses lois, sa monnaie et son armée','Elle n\'a aucun voisin','Elle n\'a pas d\'esclaves','Elle obéit à un roi étranger']],['À quoi servent les dieux protecteurs et les mythes fondateurs ?',['À donner aux habitants une culture commune qui les unit','À fixer le prix des marchandises','À choisir les esclaves','À remplacer l\'armée']]],
+app:[['Une ville a ses maisons et son temple, mais ses lois sont décidées par un roi étranger qui la domine. Est-ce une cité ?',['Non : elle n\'est pas indépendante','Oui : elle a un temple','Oui : elle a des habitants','Oui : elle a un roi']],['Un paysan athénien cultive ses terres loin de la ville. Fait-il partie de la cité ?',['Oui : le territoire de la cité comprend aussi les campagnes','Non : seule la ville compte','Non : les paysans sont tous des esclaves','Non : il doit habiter près de l\'Acropole']]],
+ana:{i:'Rangez chaque élément dans la bonne composante de la cité.',c:['Territoire','Population','Institutions','Culture commune'],it:[['Les campagnes',0],['La ville',0],['Les esclaves',1],['Les citoyens',1],['L\'armée',2],['La monnaie',2],['Les dieux protecteurs',3],['Les mythes fondateurs',3]]}},
+{id:'I.B',part:'I',t:'Une violence qui menace la cité',
+pts:['Une société **hiérarchisée** et **violente** : **patriarcale** (les **femmes** sont dominées et maltraitées, un peu moins à Rome), **clanique** et **esclavagiste**.','Environ **150 000 esclaves** pour **340 000 habitants** à Athènes ; environ **30 %** de la population à Rome au Ier siècle. Les esclaves peuvent se révolter, comme avec **Spartacus** (73-71 av. J.-C.).','Les **tensions politiques** peuvent mener à la **guerre civile**. Les cités connaissent la **monarchie** (un roi), l\'**oligarchie** (un petit groupe) ou la **tyrannie** (un homme qui prend le pouvoir par la force).','Des cités en **guerre presque permanente** : Athènes affronte les Perses (**guerres médiques**, victoires de **Marathon** en 490 et de **Salamine** en 480 av. J.-C.), puis Sparte (**guerre du Péloponnèse**, 431-404 av. J.-C.).','Les menaces : les **guerres civiles**, les **guerres extérieures** et les **tensions sociales**, jusqu\'aux **guerres serviles**.'],
+gap:'La société est {patriarcale} et {esclavagiste} : à Athènes, environ 150 000 {esclaves} pour 340 000 habitants. Les tensions politiques peuvent mener à la {guerre civile}. Quand un petit groupe gouverne, c\'est une {oligarchie}. Les révoltes d\'esclaves sont des guerres {serviles}.',
+q:[['Quelle caractéristique la société athénienne et la société romaine partagent-elles ?',['Une société esclavagiste','Une société théocratique','Une société égalitaire et ouverte','Une société fondée sur le modèle fédéral']],['Comment le statut des femmes est-il décrit dans ces sociétés ?',['Elles sont dominées : la société est patriarcale','Elles sont égales aux hommes','Elles ont tous les droits civiques','Elles dirigent les grandes familles']],['Pourquoi une guerre civile est-elle si dangereuse pour une cité ?',['Elle divise les citoyens, qui s\'affrontent entre eux','Elle fait venir des marchands étrangers','Elle oblige à construire des temples','Elle donne le pouvoir aux esclaves']]],
+app:[['Dans une cité, un petit groupe de riches familles dirige seul la vie politique. Quel est ce régime ?',['Une oligarchie','Une démocratie','Une monarchie','Une tyrannie']],['En 73 av. J.-C., des esclaves menés par Spartacus prennent les armes en Italie. Quelle menace cela illustre-t-il ?',['Une guerre servile, née des tensions sociales','Une guerre extérieure','Une réforme démocratique','Un ostracisme']]],
+ana:{i:'Cette menace vient-elle de l\'intérieur de la cité ou de l\'extérieur ?',c:['Menace intérieure','Menace extérieure'],it:[['Une guerre civile entre citoyens',0],['Une révolte d\'esclaves',0],['Un homme qui prend le pouvoir par la force',0],['Les rivalités entre grandes familles',0],['Les guerres médiques contre les Perses',1],['La guerre contre Sparte',1]]}},
+{id:'II.A',part:'II',t:'Un fonctionnement original : la démocratie',
+pts:['Le **citoyen** est au centre : un homme, **fils d\'une union légitime** entre un citoyen athénien et une Athénienne. Il **vote**, peut être **tiré au sort**, fait l\'**éphébie** (service militaire) et est égal aux autres devant la loi (**isonomie**).','L\'**Ecclésia**, l\'assemblée des citoyens réunie sur la **Pnyx**, vote les lois et la guerre : elle détient l\'essentiel du pouvoir.','La **Boulè** organise le fonctionnement quotidien ; l\'**Héliée** rend la justice ; les **magistrats**, comme les **stratèges**, appliquent les décisions.','Le **misthos** indemnise les citoyens pour qu\'ils puissent participer ; l\'**ostracisme** permet d\'exiler un citoyen jugé dangereux.','Les lieux : l\'**Acropole** (religion civique), la **Pnyx**, l\'**Agora** (réunions, administration) et le **théâtre** (culture commune).','Un système mis en place peu à peu : **Clisthène** (vers 508 av. J.-C.) crée les **139 dèmes** et l\'ostracisme ; **Périclès** crée le **misthos**. C\'est une **démocratie directe**, qui assure une forte **cohésion**.'],
+gap:'L\'{Ecclésia}, réunie sur la {Pnyx}, vote les lois. La {Boulè} organise le fonctionnement quotidien et l\'{Héliée} rend la justice. {Clisthène} crée l\'ostracisme ; {Périclès} crée le {misthos}.',
+q:[['Quelle institution détient l\'essentiel du pouvoir à Athènes ?',['L\'Ecclésia, l\'assemblée des citoyens','La Boulè','L\'Héliée','Les stratèges']],['Pourquoi dit-on que la démocratie athénienne est directe ?',['Les citoyens votent eux-mêmes les lois à l\'Ecclésia','Les citoyens élisent des députés','Un roi décide directement','La Boulè vote seule les lois']],['À quoi sert le misthos ?',['À indemniser les citoyens pour que même les pauvres puissent participer','À payer les esclaves','À financer la guerre contre les Perses','À exiler un citoyen dangereux']]],
+app:[['Un citoyen grave un nom sur un tesson de poterie et le dépose dans une urne. Que fait-il ?',['Il vote l\'ostracisme d\'un citoyen','Il paie ses impôts','Il est tiré au sort pour l\'Héliée','Il fait une offrande à Athéna']],['Un citoyen pauvre hésite à aller à l\'Ecclésia : il perdrait une journée de travail. Qu\'est-ce qui l\'aide ?',['Le misthos','L\'ostracisme','L\'éphébie','La ligue de Délos']]],
+ana:{i:'Est-ce une institution ou un lieu de la démocratie athénienne ?',c:['Institution','Lieu'],it:[['L\'Ecclésia',0],['La Boulè',0],['L\'Héliée',0],['Les stratèges',0],['La Pnyx',1],['L\'Agora',1],['L\'Acropole',1],['Le théâtre',1]]}},
+{id:'II.B',part:'II',t:'Des limites importantes',
+pts:['De nombreux **exclus** : les **femmes** (certaines, comme **Aspasie**, compagne de Périclès, ont une influence indirecte), les **métèques** (des étrangers qui le restent toute leur vie) et les **esclaves**.','Après les **guerres médiques**, Athènes est en position de force. Elle traite ses alliés de la **ligue de Délos** comme des inférieurs qu\'elle exploite : elle rêve d\'un empire.','Avec cet argent, **Périclès** finance le **Parthénon** et le **misthos**.','Cela finit par déclencher la **guerre du Péloponnèse**, qu\'Athènes **perd**.','Bilan : la démocratie crée une forte **cohésion** face aux menaces, mais elle reste **limitée** (les exclus) et **fermée** (les Athéniens refusent d\'intégrer de nouveaux citoyens).'],
+gap:'Les {femmes}, les {métèques} et les esclaves sont exclus. Athènes exploite ses alliés de la ligue de {Délos} pour financer le {Parthénon}. Cela mène à la guerre du {Péloponnèse}. La démocratie reste {limitée} et {fermée}.',
+q:[['Pourquoi dit-on que la démocratie athénienne est « fermée » ?',['Les Athéniens refusent d\'intégrer de nouvelles personnes parmi les citoyens','L\'Ecclésia se réunit en secret','Les citoyens n\'ont pas le droit de voter','La cité n\'a pas de port']],['D\'où vient l\'argent qui finance le Parthénon et le misthos ?',['Des alliés de la ligue de Délos, qu\'Athènes exploite','Des impôts payés par les femmes','Du pillage de Rome','Des dons de Sparte']],['Quelle place ont les femmes dans la démocratie athénienne ?',['Aucun droit politique, même si certaines ont une influence indirecte','Elles votent à l\'Ecclésia','Elles sont stratèges','Elles président l\'Héliée']]],
+app:[['Un potier né à Corinthe vit à Athènes depuis vingt ans. Peut-il voter à l\'Ecclésia ?',['Non : c\'est un métèque, il reste étranger','Oui, après dix ans de résidence','Oui, s\'il paie le misthos','Oui, s\'il a fait l\'éphébie']],['Une cité de la ligue de Délos refuse de payer à Athènes. Que révèle ce conflit ?',['Athènes domine et exploite ses alliés comme un empire','Athènes est une cité très ouverte','Les alliés sont tous citoyens athéniens','La ligue de Délos est dirigée par Sparte']]],
+ana:{i:'Est-ce une force de la démocratie athénienne ou une de ses limites ?',c:['Une force : la cohésion','Une limite'],it:[['Tous les citoyens votent à l\'Ecclésia',0],['Le misthos aide les pauvres à participer',0],['Le tirage au sort des fonctions',0],['L\'exclusion des femmes',1],['Les métèques restent étrangers',1],['L\'exploitation des alliés de Délos',1]]}},
+{id:'III.A',part:'III',t:'Rome, un État capable d\'évoluer',
+pts:['En **509 av. J.-C.**, les Romains chassent leur dernier **roi** et fondent la **République** : des **magistrats** élus pour **un an**, dont deux **consuls** qui commandent l\'armée, et un **Sénat** de **300 membres** qui décide des guerres. Le vote est bien plus **inégalitaire** qu\'à Athènes.','Grâce à ses **conquêtes**, Rome domine la **Méditerranée**, mais les **inégalités** grandissent et les **généraux** s\'affrontent dans des **guerres civiles**. **Jules César** est assassiné en **44 av. J.-C.**','En **27 av. J.-C.**, **Auguste** devient le **premier empereur** : il garde l\'apparence de la République mais **concentre tous les pouvoirs**.','Au **IIIe siècle**, nouvelle crise (Barbares, Perses, christianisme). **Constantin** autorise le christianisme (**313**) et fonde **Constantinople** (**330**). L\'Empire est **divisé en deux** (**395**) ; l\'Occident tombe en **476**.','Les forces de l\'Empire : des **provinces** dirigées par des **gouverneurs**, des **cités autonomes** et environ **40 légions** aux **frontières**.','« **Empire** » : un **groupe d\'États** dominés par un État, ou un **régime** dirigé par un **empereur**. Rome est un empire dans les deux sens.'],
+gap:'En {509} av. J.-C., Rome devient une {République}. Les deux {consuls} commandent l\'armée et le {Sénat} décide des guerres. En {27} av. J.-C., {Auguste} devient le premier empereur. L\'Empire d\'Occident s\'effondre en {476}.',
+q:[['Que fait Auguste des institutions de la République ?',['Il les garde en apparence, mais concentre tous les pouvoirs','Il supprime le Sénat','Il rend le pouvoir au peuple','Il partage le pouvoir avec les consuls']],['Comparé à Athènes, le vote dans les assemblées romaines est…',['plus inégalitaire : les riches pèsent davantage','plus égalitaire','tiré au sort','réservé aux consuls']],['Pourquoi Jules César est-il assassiné en 44 av. J.-C. ?',['Des sénateurs l\'accusent de vouloir devenir roi','Il a perdu une guerre','Il était chrétien','Il voulait rendre le pouvoir au peuple']]],
+app:[['Un petit paysan revient de dix ans de guerre et trouve sa ferme ruinée, rachetée par un riche voisin. Quel phénomène de la fiche cela illustre-t-il ?',['L\'accroissement des inégalités sociales','La romanisation','Le culte impérial','L\'édit de Caracalla']],['Un habitant de Constantinople vit en l\'an 500. Dans quel État vit-il ?',['Dans la partie orientale de l\'Empire, qui existe toujours','Dans l\'Empire d\'Occident','Dans la République romaine','Dans l\'Empire perse']]],
+ana:{i:'Cet élément appartient-il à la République ou à l\'Empire ?',c:['République','Empire'],it:[['Deux consuls élus pour un an',0],['Un Sénat qui décide des guerres',0],['Les guerres civiles entre généraux',0],['Auguste concentre tous les pouvoirs',1],['Constantin fonde Constantinople',1],['La division en deux en 395',1]]}},
+{id:'III.B',part:'III',t:'L\'intégration progressive de nouveaux citoyens',
+pts:['Être citoyen romain donne des **droits** (voter, être élu, être jugé selon le droit romain) et des **devoirs** (servir dans l\'armée, payer des impôts).','Contrairement à Athènes, Rome ouvre **progressivement** la citoyenneté : en **89 av. J.-C.** aux hommes libres d\'**Italie** ; en **48**, **Claude** ouvre le **Sénat** aux notables gaulois ; en **212**, l\'**édit de Caracalla** l\'accorde à tous les hommes libres de l\'Empire.','La **romanisation** : les peuples conquis adoptent la **langue**, les **coutumes** et le **mode de vie romains**.','**Tolérance religieuse** : chacun garde ses dieux, mais les **sacrifices humains** sont interdits et tous participent au **culte impérial**. Les **chrétiens**, qui refusent, sont **persécutés** jusqu\'à Constantin.','Pour devenir Romain : combattre comme **soldat auxiliaire**, parler **latin**, devenir citoyen.','Partout, des **villes** sur un **modèle identique** (**forum**, **temples**, **thermes**, **théâtre**, **amphithéâtre**, **aqueducs**) attirent les populations par leur **luxe** et leur **confort**, comme **Nîmes** ou **Lyon**.'],
+gap:'Rome ouvre {progressivement} la citoyenneté : en {212}, l\'édit de {Caracalla} l\'accorde à tous les hommes libres. La {romanisation} est l\'adoption du mode de vie romain. Tous doivent participer au culte {impérial}. Le {forum} est la place publique.',
+q:[['Lequel de ces éléments ne favorise pas la romanisation ?',['L\'interdiction de toutes les religions locales','L\'intégration progressive dans la citoyenneté','La tolérance religieuse','La création de cités attractives']],['Pourquoi les chrétiens sont-ils persécutés jusqu\'à Constantin ?',['Ils refusent de participer au culte impérial','Ils refusent de payer l\'impôt','Ils parlent grec','Ils refusent de vivre en ville']],['Quelle est la grande différence entre Athènes et Rome face aux étrangers ?',['Rome les intègre peu à peu parmi ses citoyens, Athènes reste fermée','Athènes intègre tous ses alliés, Rome les exclut','Les deux cités donnent la citoyenneté à tous','Aucune des deux n\'a de citoyens']]],
+app:[['En 220, un homme libre né en Gaule est citoyen romain. Grâce à quelle mesure ?',['L\'édit de Caracalla de 212','Les réformes de Clisthène','Le misthos','La citoyenneté donnée aux Italiens en 89 av. J.-C.']],['Des archéologues trouvent en Gaule un forum, des thermes et un aqueduc. Que peuvent-ils en conclure ?',['C\'est une ville construite sur le modèle romain','C\'est une cité grecque','C\'est un camp barbare','C\'est la capitale de l\'Empire']]],
+ana:{i:'Comparez : cet élément caractérise-t-il Athènes ou Rome ?',c:['Athènes','Rome'],it:[['La citoyenneté est réservée aux enfants de deux parents athéniens',0],['Les citoyens votent eux-mêmes les lois',0],['Les alliés de la ligue de Délos sont exploités',0],['La citoyenneté s\'ouvre peu à peu aux peuples conquis',1],['Un empereur concentre tous les pouvoirs',1],['L\'édit de Caracalla',1]]}}];
+const STEPS=[['Lire',''],['Mémoriser','Niveau 1 de Bloom · mémoriser : retrouvez les mots exacts du cours.'],['Comprendre','Niveau 2 de Bloom · comprendre : montrez que vous savez expliquer le pourquoi et le comment. Il faut au moins 2 bonnes réponses sur 3.'],['Appliquer','Niveau 3 de Bloom · appliquer : utilisez vos connaissances pour résoudre une situation nouvelle. Il faut 2 bonnes réponses sur 2.'],['Analyser','Niveau 4 de Bloom · analyser : triez et reliez les éléments entre eux. Tout doit être juste.']];
+const PARTS={I:'Deux cités-États dans un monde méditerranéen violent',II:'La réponse athénienne : une démocratie imparfaite',III:'Le succès de Rome : un immense empire'};
+const EVS={g:{t:'Athènes et la Grèce',ev:[[-594,'Réformes de Solon'],[-508,'Réformes de Clisthène : dèmes et ostracisme'],[-490,'Victoire de Marathon contre les Perses'],[-480,'Victoire de Salamine contre les Perses'],[-447,'Début de la construction du Parthénon'],[-443,'Périclès devient stratège'],[-431,'Début de la guerre du Péloponnèse'],[-404,'Défaite d\'Athènes face à Sparte']]},
+r:{t:'Rome',ev:[[-509,'Naissance de la République romaine'],[-89,'Citoyenneté aux hommes libres d\'Italie'],[-73,'Révolte de Spartacus'],[-44,'Assassinat de Jules César'],[-27,'Auguste, premier empereur'],[48,'Claude ouvre le Sénat aux notables gaulois'],[212,'Édit de Caracalla'],[313,'Constantin autorise le christianisme'],[395,'L\'Empire est divisé en deux'],[476,'Chute de l\'Empire d\'Occident']]}};
+const yr=y=>y<0?(-y)+' av. J.-C.':y+' ap. J.-C.';
+const IMG={'I.A':['parthenon','Le Parthénon, temple d\'Athéna, déesse protectrice d\'Athènes, sur l\'Acropole.','Photo User:Mountain, domaine public','https://commons.wikimedia.org/wiki/File:Parthenon_from_west.jpg',0],
+'III.A':['auguste','L\'Auguste de Prima Porta (musées du Vatican) : le premier empereur représenté en chef de guerre.','Photo Till Niermann, domaine public','https://commons.wikimedia.org/wiki/File:Statue-Augustus.jpg',1],
+'III.B':['tableclaudienne','La Table claudienne (Lyon) : le discours de l\'empereur Claude, en 48, pour ouvrir le Sénat aux notables gaulois.','Photo Morburre, CC BY-SA 3.0','https://commons.wikimedia.org/wiki/File:Lyon-TableClaudienne.jpg',0]};
+const ST=[['Athènes','l\'Acropole'],['Salamine','le détroit'],['Le Pirée','le port'],['Délos','l\'île sacrée'],['Syracuse','la Sicile'],['Ostie','le port de Rome']];
+const N=S.length;
+const PT=[[905,135],[830,185],[745,262],[805,240],[905,330],[362,410],[160,178],[215,150],[250,122]];
+const LB=[[905,101,'middle'],[830,152,'middle'],[745,306,'middle'],[828,248,'start'],[905,374,'middle'],[386,418,'start'],[138,186,'end'],[222,196,'middle'],[250,88,'middle']];
+const RT=[0,1,2,3,4,[770,452],[480,425],5,[345,362],[250,300],6,7,8];
+const REW=[
+ {k:'joke',q:'Comment appelle-t-on un Athénien qui a le vertige en montant à l\'Acropole ?',a:'Un acro-phobe ! (L\'acrophobie, c\'est la peur des hauteurs. « Akros » veut dire « en haut » en grec : l\'Acropole est la « ville haute ».)'},
+ {k:'memory',title:'le memory grec',intro:'Retrouvez les paires : un mot grec et sa traduction. Ils expliquent les mots du cours : démo-cratie, olig-archie, mon-archie, politique…',pairs:[['dêmos','le peuple'],['kratos','le pouvoir'],['polis','la cité'],['oligos','peu nombreux'],['monos','seul'],['archè','le commandement']]},
+ {k:'joke',q:'Pourquoi tant de statues grecques n\'ont-elles plus de bras ?',a:'Parce qu\'elles ont trop voté à main levée à l\'Ecclésia ! (Les citoyens votaient vraiment à main levée. Les bras des statues, eux, se sont surtout cassés avec le temps.)'},
+ {k:'greek'},
+ {k:'joke',q:'Pourquoi les routes romaines étaient-elles si droites ?',a:'Parce que tous les chemins mènent à Rome… alors autant y aller tout droit ! (Les ingénieurs romains traçaient en effet des routes très rectilignes.)'},
+ {k:'cesar'}];
+
+/* ---------- paysages stylisés ---------- */
+let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="1200" height="300" fill="url(#sk)"/>`;
+const sun=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity=".9"/>`;
+const hill=(y,amp,c,f=1)=>{let d=`M0,300 L0,${y}`;for(let x=0;x<=1200;x+=40)d+=` L${x},${(y+amp*Math.sin(x/(130*f)+seed%7)+amp*.4*Math.sin(x/(47*f))).toFixed(1)}`;return `<path d="${d} L1200,300Z" fill="${c}"/>`};
+const mtns=(base,h,c,snow,n=9)=>{let s='';for(let i=0;i<n;i++){const x=i*1200/(n-1)+(rnd()-.5)*60,hh=h*(.6+rnd()*.5),w=hh*1.3;s+=`<path d="M${x-w},${base} L${x},${base-hh} L${x+w},${base}Z" fill="${c}"/>`;if(snow)s+=`<path d="M${x-hh*.28},${base-hh*.78} L${x},${base-hh} L${x+hh*.28},${base-hh*.78} L${x+hh*.1},${base-hh*.72} L${x},${base-hh*.8} L${x-hh*.12},${base-hh*.7}Z" fill="#fbfbff"/>`}return s};
+const cyp=(x,b,h,c='#2f4a2c')=>`<path d="M${x},${b-h} C${x+h*.16},${b-h*.6} ${x+h*.14},${b-h*.15} ${x},${b} C${x-h*.14},${b-h*.15} ${x-h*.16},${b-h*.6} ${x},${b-h}Z" fill="${c}"/>`;
+const olive=(x,b,r,c='#6f8a4a')=>`<rect x="${x-3}" y="${b-r}" width="6" height="${r}" fill="#5b4632"/><ellipse cx="${x}" cy="${b-r-r*.4}" rx="${r*1.1}" ry="${r*.75}" fill="${c}"/>`;
+const pine=(x,b,h)=>`<rect x="${x-3}" y="${b-h}" width="6" height="${h}" fill="#5b4632"/><ellipse cx="${x}" cy="${b-h}" rx="${h*.55}" ry="${h*.18}" fill="#3e5a34"/>`;
+const temple=(x,b,w,c='#f4efe6')=>{const h=w*.55,n=6,cw=w/(n*2-1);let s=`<rect x="${x-w*.08}" y="${b-10}" width="${w*1.16}" height="10" fill="${c}"/><rect x="${x-w*.04}" y="${b-18}" width="${w*1.08}" height="8" fill="${c}"/>`;for(let i=0;i<n;i++)s+=`<rect x="${x+i*cw*2}" y="${b-18-h}" width="${cw}" height="${h}" fill="${c}"/>`;s+=`<rect x="${x-w*.04}" y="${b-30-h}" width="${w*1.08}" height="12" fill="${c}"/><path d="M${x-w*.06},${b-30-h} L${x+w/2},${b-30-h-w*.2} L${x+w*1.06},${b-30-h}Z" fill="${c}"/>`;return s};
+const arches=(x,b,w,h,n,c='#d9b98a',tiers=1)=>{let s='';for(let t=0;t<tiers;t++){const by=b-t*h,aw=w/n,r=aw*.32;let d=`M${x},${by} V${by-h} H${x+w} V${by}Z`;for(let i=0;i<n;i++){const cx=x+aw*i+aw/2;d+=` M${cx-r},${by} V${by-h*.55} A${r},${r} 0 0 1 ${cx+r},${by-h*.55} V${by}Z`}s+=`<path d="${d}" fill="${c}" fill-rule="evenodd" stroke="rgba(0,0,0,.12)"/>`;w*=t===tiers-2?1:1}return s};
+const walls=(x,b,w,h,c='#c9a77a')=>{let d=`M${x},${b} V${b-h}`;for(let i=0;i<w;i+=24)d+=` H${x+i+12} V${b-h-10} H${x+i+24} V${b-h}`;d+=` V${b}Z`;const g=x+w/2;return `<path d="${d}" fill="${c}"/><path d="M${g-22},${b} V${b-h*.55} A22,22 0 0 1 ${g+22},${b-h*.55} V${b}Z" fill="#3a2a1d"/><rect x="${g-40}" y="${b-h-30}" width="18" height="${h+30}" fill="${c}"/><rect x="${g+22}" y="${b-h-30}" width="18" height="${h+30}" fill="${c}"/>`};
+const boat=(x,y,s=1)=>`<g transform="translate(${x},${y}) scale(${s})"><path d="M-40,0 H40 L28,14 H-28Z" fill="#6b3b22"/><path d="M0,0 V-52" stroke="#4b2c1a" stroke-width="3"/><path d="M-26,-48 H26 V-14 H-26Z" fill="#efe2c8"/><path d="M-26,-34 H26" stroke="#9e2a2b" stroke-width="5"/></g>`;
+const tents=(x,b,n)=>{let s='';for(let i=0;i<n;i++){const tx=x+i*46+(i%2)*8;s+=`<path d="M${tx},${b} L${tx+20},${b-26} L${tx+40},${b}Z" fill="#e9dcc0" stroke="#a88b5e"/>`}return s};
+const soldiers=(x,b,n,c='#3a2a1d')=>{let s='';for(let i=0;i<n;i++){const sx=x+i*16;s+=`<rect x="${sx}" y="${b-22}" width="7" height="22" fill="${c}"/><circle cx="${sx+3.5}" cy="${b-26}" r="4" fill="${c}"/><path d="M${sx+9},${b-2} V${b-36}" stroke="${c}" stroke-width="1.5"/><rect x="${sx-4}" y="${b-18}" width="6" height="12" fill="#9e2a2b"/>`}return s};
+const river=(y,c='#7cc3d1')=>`<path d="M0,${y} C200,${y-14} 400,${y+18} 600,${y} S1000,${y-16} 1200,${y+6} V${y+26} C1000,${y+10} 800,${y+40} 600,${y+22} S200,${y+12} 0,${y+24}Z" fill="${c}"/>`;
+const sea=(y,c)=>`<rect y="${y}" width="1200" height="${300-y}" fill="${c}"/>`+[0,1,2,3,4,5].map(i=>`<path d="M${80+i*190},${y+22+i%2*30} q12,-6 24,0 t24,0" stroke="#ffffff" stroke-opacity=".5" fill="none" stroke-width="2"/>`).join('');
+const theatre=(x,b,r,c='#d9c29a')=>{let s=`<path d="M${x-r},${b} A${r},${r*.45} 0 0 1 ${x+r},${b}Z" fill="${c}"/>`;for(let i=1;i<5;i++)s+=`<path d="M${x-r*i/5},${b} A${r*i/5},${r*.45*i/5} 0 0 1 ${x+r*i/5},${b}" fill="none" stroke="rgba(0,0,0,.18)"/>`;return s};
+const colos=(x,b,w,h)=>arches(x,b,w,h/3,12,'#d8b47e',3)+`<path d="M${x+w*.72},${b-h} L${x+w},${b-h*1.08} V${b} H${x+w*.72}Z" fill="#c49c62" opacity=".6"/>`;
+const vines=(y0,n)=>{let s='';for(let i=0;i<n;i++)s+=`<path d="M0,${y0+i*14} Q600,${y0+i*14-18} 1200,${y0+i*14}" stroke="#55703a" stroke-width="4" stroke-dasharray="6 8" fill="none"/>`;return s};
+const blocks=(x,b)=>[0,1,2,3,4].map(i=>`<rect x="${x+i*34+(i>2?-60:0)}" y="${b-22-(i>2?22:0)}" width="30" height="22" fill="#f7f7f4" stroke="#bdbdb6"/>`).join('');
+
+const trireme=(x,y,s=1,c='#4a2c1a')=>{let o='';for(let i=0;i<9;i++)o+=`<path d="M${-46+i*10},6 l-6,16" stroke="${c}" stroke-width="2"/>`;return `<g transform="translate(${x},${y}) scale(${s})"><path d="M-60,0 H50 Q66,0 70,-10 L64,4 Q58,12 44,12 H-52 Q-62,10 -66,2Z" fill="${c}"/><path d="M50,0 L76,8" stroke="${c}" stroke-width="4"/>${o}<path d="M0,0 V-50" stroke="${c}" stroke-width="3"/><path d="M-22,-46 H22 V-16 H-22Z" fill="#f1e6cf"/><circle cx="-36" cy="4" r="3" fill="#e8d7b5"/></g>`};
+const volcano=(x,b,w,h)=>`<path d="M${x-w},${b} L${x-w*.18},${b-h} H${x+w*.18} L${x+w},${b}Z" fill="#8f8075"/><path d="M${x-w*.18},${b-h} H${x+w*.18} L${x+w*.3},${b-h*.75} L${x-w*.3},${b-h*.75}Z" fill="#f7f7fb"/><path d="M${x},${b-h-6} q-18,-26 6,-46 q-14,-22 14,-36" stroke="#d9d4cf" stroke-width="14" fill="none" stroke-linecap="round" opacity=".8"/>`;
+const mound=(x,b,w,h,c)=>`<path d="M${x-w},${b} Q${x},${b-h*2} ${x+w},${b}Z" fill="${c}"/>`;
+const island=(x,y,w,h,c)=>`<ellipse cx="${x}" cy="${y}" rx="${w}" ry="${h}" fill="${c}"/>`;
+const lion=(x,b)=>`<g fill="#efe9dc"><rect x="${x}" y="${b-10}" width="30" height="10"/><path d="M${x+4},${b-10} q0,-16 10,-22 q6,-6 12,0 l0,22Z"/></g>`;
+const SCN={
+start:()=>{seed=3;return sky('#ffd6a0','#fff0d6')+sun(980,80,44,'#ffb347')+mtns(170,90,'#b9a98f',false,8)+hill(190,12,'#c5b67f')+mound(560,215,90,34,'#a99a63')+sea(232,'#3f93a3')+boat(950,262,.7)+olive(140,288,26)+olive(250,292,22)+cyp(1100,295,90)},
+0:()=>{seed=5;return sky('#9fd3ea','#e6f4f8')+sun(160,70,34,'#fff1b8')+mtns(180,70,'#b7c2c8',false,7)+hill(220,10,'#bfae86')+`<path d="M330,230 L400,150 H800 L870,230Z" fill="#c9b48c"/>`+temple(500,152,200)+`<rect x="420" y="128" width="26" height="24" fill="#f4efe6"/>`+hill(258,8,'#a7a36c',2)+cyp(80,296,100)+olive(1040,294,32)+olive(960,298,24)},
+1:()=>{seed=9;return sky('#ffc89a','#ffeedd')+sun(600,110,60,'#ff9d5c')+mtns(175,80,'#a99586',false,6)+hill(190,10,'#b8a173')+sea(200,'#2f7f95')+trireme(250,236,1.1)+trireme(560,256,1.25,'#2b1a10')+trireme(880,240,1.05)+trireme(1080,262,.8,'#2b1a10')},
+2:()=>{seed=13;return sky('#8cc8e2','#eaf6fb')+hill(150,24,'#c3ae85')+walls(80,200,460,46,'#cfb184')+`<g>${[0,1,2,3,4].map(i=>`<rect x="${640+i*80}" y="${150-(i%2)*14}" width="62" height="${56+(i%2)*14}" fill="#efe3cc"/><path d="M${634+i*80},${150-(i%2)*14} h74 l-37,-16Z" fill="#b5523b"/>`).join('')}</g>`+sea(208,'#2f8ea3')+trireme(330,246,.95)+trireme(700,262,1.05,'#2b1a10')+boat(1040,246,.85)},
+3:()=>{seed=17;return sky('#a8daf0','#f2fbff')+sun(1020,70,34,'#fff4c4')+sea(170,'#3a95b0')+`<path d="M160,300 L220,190 Q600,150 980,190 L1040,300Z" fill="#d9c49b"/>`+temple(520,198,150)+lion(260,236)+lion(320,240)+lion(380,244)+island(1150,180,80,14,'#c9b48c')+olive(860,262,22)+olive(930,268,18)},
+4:()=>{seed=23;return sky('#ffc39a','#fff0dd')+volcano(860,190,260,140)+hill(200,14,'#b9a272')+theatre(380,232,210,'#e2cda3')+sea(240,'#2f7f95')+trireme(980,268,.8,'#2b1a10')+cyp(110,296,96)+pine(1120,286,80)},
+5:()=>{seed=29;return sky('#86c5e0','#e8f6fb')+sun(980,70,36,'#fff3c2')+hill(150,16,'#b9a979')+`<g>${[0,1,2,3,4,5].map(i=>`<rect x="${120+i*92}" y="${148-(i%2)*12}" width="78" height="${62+(i%2)*12}" fill="#e7c9a0"/><path d="M${120+i*92},${170} h78" stroke="#b5523b" stroke-width="3"/>`).join('')}</g>`+`<rect x="760" y="96" width="44" height="114" fill="#efe3cc"/><rect x="752" y="84" width="60" height="16" fill="#d7c7a8"/><circle cx="782" cy="74" r="11" fill="#ffcf5a"/>`+sea(210,'#2f8ea3')+boat(330,244)+boat(620,258,.85)+boat(980,240,.9)},
+portes:()=>{seed=41;return sky('#f3a87c','#ffe2c4')+sun(600,90,56,'#ff9248')+hill(150,24,'#b8a476')+colos(820,150,200,70)+temple(300,160,90)+walls(140,250,920,70,'#cfa874')+cyp(70,292,100)+cyp(1140,292,100)},
+roma:()=>{seed=43;return sky('#ff9f7a','#ffd9a8')+sun(200,100,60,'#ffcf6b')+hill(170,20,'#b49a6e')+colos(470,240,300,140)+temple(860,210,130)+pine(130,262,90)+pine(1100,270,100)+cyp(990,292,110)+hill(268,4,'#9a8a5b',2)}
+};
+const scene=k=>`<div class="scene" aria-hidden="true"><svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice">${SCN[k]()}</svg></div>`;
+const KEY='mediterranee-voyage-v1';
+let P={};try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const st=id=>P[id]||(P[id]={g:false,q:0,a:0,n:false});
+const pass=(id,k)=>{const s=st(id);return k===1?s.g:k===2?s.q>=2:k===3?s.a>=2:k===4?!!s.n:false};
+const done=id=>[1,2,3,4].every(k=>pass(id,k));
+const open=i=>P.free||i===0||done(S[i-1].id);
+const gates=()=>P.free||S.every(s=>done(s.id));
+const finished=()=>P.plan&&P.friseg&&P.friser&&(P.best||0)>=8;
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const rich=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const $=s=>document.querySelector(s);
+const V=$('#view');
+let at='start',step=0,qs=null,lastPc=0,sub='plan',order=null,planO=null,D=null,mem=null;
+
+/* ---------- carte et jauge ---------- */
+let qi=0,QL=null;
+function pos(){let k=0;while(k<N&&done(S[k].id))k++;return k<N?k:(finished()?N+2:N+1)}
+function drawMap(){
+ const p=pos();
+ let h=`<rect width="1000" height="520" style="fill:var(--sea)"/>
+ <path d="M40,0 L90,70 L150,150 L210,220 L270,290 L320,370 L355,345 L360,310 L440,300 L430,270 L360,195 L300,110 L260,0Z" style="fill:var(--land)"/>
+ <path d="M265,385 L380,370 L345,440Z" style="fill:var(--land)"/>
+ <path d="M600,0 L1000,0 L1000,90 L940,100 L920,150 L870,170 L840,205 L800,215 L770,245 L720,240 L690,260 L705,300 L750,325 L725,380 L690,430 L660,395 L635,415 L615,350 L640,300 L625,250 L595,200 L560,110Z" style="fill:var(--land)"/>
+ <ellipse cx="745" cy="262" rx="20" ry="9" style="fill:var(--land)"/><ellipse cx="905" cy="330" rx="13" ry="7" style="fill:var(--land)"/><ellipse cx="860" cy="372" rx="16" ry="7" style="fill:var(--land)"/><ellipse cx="955" cy="300" rx="12" ry="6" style="fill:var(--land)"/><ellipse cx="830" cy="420" rx="14" ry="6" style="fill:var(--land)"/>`;
+ h+=`<g font-size="26" opacity=".55" letter-spacing="6"><text x="335" y="250" text-anchor="middle" style="fill:var(--mut)">ITALIA</text><text x="740" y="80" text-anchor="middle" style="fill:var(--mut)">GRAECIA</text><text x="300" y="470" text-anchor="middle" style="fill:var(--mut)" font-size="18">SICILIA</text><text x="520" y="230" text-anchor="middle" fill="#fff">MARE</text><text x="520" y="260" text-anchor="middle" fill="#fff">NOSTRUM</text></g>`;
+ const pt=r=>Array.isArray(r)?r:PT[r];
+ const road=RT.map(r=>pt(r).join(',')).join(' ');
+ h+=`<polyline points="${road}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><polyline points="${road}" fill="none" stroke="#9e2a2b" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"/>`;
+ if(p>0){const end=RT.indexOf(p);h+=`<polyline points="${RT.slice(0,end+1).map(r=>pt(r).join(',')).join(' ')}" fill="none" stroke="#e2a72e" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>`}
+ const lab=(i,a,b)=>{const [x,y,an]=LB[i];return `<text x="${x}" y="${y}" text-anchor="${an}" font-size="24" style="fill:var(--ink)" paint-order="stroke" stroke-width="6" stroke-linejoin="round" class="halo">${a}</text>`+(b?`<text x="${x}" y="${y+20}" text-anchor="${an}" font-size="17" font-family="Source Sans 3,sans-serif" font-weight="600" style="fill:var(--mut)" paint-order="stroke" stroke-width="5" class="halo">${b}</text>`:'')};
+ h+=`<g class="nd" data-go="start" tabindex="0" role="button" aria-label="Départ : Marathon"><rect x="${PT[0][0]-16}" y="${PT[0][1]-16}" width="32" height="32" rx="4" fill="#9e2a2b" stroke="#fff" stroke-width="3"/>${lab(0,'Marathon','départ')}</g>`;
+ S.forEach((s,i)=>{const [x,y]=PT[i+1],o=open(i),d=done(s.id),fill=d?'#e2a72e':o?'#fff':'#c4bcae';
+  h+=`<g class="nd${o?'':' lock'}" data-go="${i}" tabindex="0" role="button" aria-label="Escale ${i+1}, ${ST[i][0]}${d?', terminée':o?'':', fermée'}"><circle class="c" cx="${x}" cy="${y}" r="19" fill="${fill}" stroke="#9e2a2b" stroke-width="3"/><text x="${x}" y="${y+7}" text-anchor="middle" font-size="19" fill="#5a1517">${i+1}</text>${lab(i+1,ST[i][0],ST[i][1])}</g>`});
+ const [gx,gy]=PT[N+1],go=gates();
+ h+=`<g class="nd${go?'':' lock'}" data-go="portes" tabindex="0" role="button" aria-label="Les portes de Rome"><rect x="${gx-20}" y="${gy-22}" width="40" height="34" fill="${P.plan&&P.friseg&&P.friser?'#e2a72e':go?'#fff':'#c4bcae'}" stroke="#9e2a2b" stroke-width="3"/><path d="M${gx-8},${gy+12} V${gy-2} A8,8 0 0 1 ${gx+8},${gy-2} V${gy+12}Z" fill="#9e2a2b"/>${lab(N+1,'Portes','épreuves')}</g>`;
+ const [rx,ry]=PT[N+2];
+ h+=`<g class="nd${finished()||P.free?'':' lock'}" data-go="roma" tabindex="0" role="button" aria-label="Arrivée : Roma"><circle class="c" cx="${rx}" cy="${ry}" r="22" fill="${finished()?'#e2a72e':'#fff'}" stroke="#9e2a2b" stroke-width="4"/><path d="M${rx},${ry-12} l3.5,8 8.5,.6 -6.5,5.5 2,8.4 -7.5,-4.6 -7.5,4.6 2,-8.4 -6.5,-5.5 8.5,-.6Z" fill="#9e2a2b"/>${lab(N+2,'Roma','')}</g>`;
+ const [tx,ty]=PT[p];
+ h+=`<g class="trav" pointer-events="none"><g transform="translate(${tx+16},${ty-20})"><path d="M0,0 V-44" stroke="#1f1a24" stroke-width="3"/><path d="M0,-44 L32,-35 L0,-26Z" fill="#e2a72e" stroke="#1f1a24" stroke-width="1.5"/><text x="4" y="-50" font-size="19" style="fill:var(--ink)" paint-order="stroke" stroke-width="5" class="halo">Vous</text></g></g>`;
+ $('#map').innerHTML=h;
+ document.querySelectorAll('#map .halo').forEach(t=>t.style.stroke='var(--land)');
+}
+function gauge(){
+ const per=S.map(s=>[1,2,3,4].filter(k=>pass(s.id,k)).length);
+ const tot=per.reduce((a,b)=>a+b,0)+(P.plan?1:0)+(P.friseg?1:0)+(P.friser?1:0)+((P.best||0)>=8?1:0),max=N*4+4,pc=Math.round(tot/max*100);
+ const g=$('#gauge');g.setAttribute('aria-valuenow',pc);
+ g.innerHTML=`<div class="lab"><span>Votre traversée : ${tot} / ${max} épreuves réussies</span><span class="pct">${pc} %</span></div><div class="bar"><i style="width:${lastPc}%"></i></div>`;
+ const bi=g.querySelector('.bar i');requestAnimationFrame(()=>{bi.style.width=pc+'%'});lastPc=pc;
+}
+function refresh(){drawMap();gauge()}
+
+/* ---------- vues ---------- */
+function goTo(k){if(k==='portes'&&!gates())return flash(`Les portes de Rome s'ouvriront quand vous aurez terminé les ${N} escales.`);
+ if(k==='roma'&&!(finished()||P.free))return flash('Pour entrer dans Rome, réussissez les épreuves des portes : le plan, les deux frises et le défi (8 / 10 ou plus).');
+ if(typeof k==='number'&&!open(k))return flash(`L'escale ${k+1} est encore fermée : terminez d'abord l'escale ${k}.`);
+ at=k;step=0;qs=null;qi=0;render()}
+function flash(t){const m=$('#flash');if(m){m.textContent=t;m.hidden=false}}
+function render(){
+ if(at==='start')V.innerHTML=startV();else if(at==='portes')V.innerHTML=portesV();else if(at==='roma')V.innerHTML=romaV();else V.innerHTML=stationV(at);
+ refresh();
+}
+const shell=(k,head,body)=>`<section class="stage">${scene(k)}<div class="inner"><div class="head">${head}</div><p class="flash" id="flash" hidden></p>${body}</div></section>`;
+
+function startV(){
+ const p=pos();
+ return shell('start',`<p class="kick">Départ · Marathon, 490 av. J.-C.</p><h2>Embarquez pour Rome</h2><p class="part">Les Athéniens viennent de battre les Perses à Marathon. Votre voyage commence : il vous mènera de la Grèce jusqu'à Rome.</p>`,
+ `<div class="work"><p style="margin-top:0">Votre route compte <strong>${N} escales</strong>, une pour chaque partie du chapitre « Méditerranée antique : les empreintes grecques et romaines ». À chaque escale :</p>
+ <ul style="margin:0 0 .6rem"><li><b>Lire</b> la partie du cours ;</li><li><b>1 · Mémoriser</b> : un texte à trous ;</li><li><b>2 · Comprendre</b> : expliquer le pourquoi et le comment ;</li><li><b>3 · Appliquer</b> : résoudre une situation nouvelle ;</li><li><b>4 · Analyser</b> : trier et relier les éléments.</li></ul>
+ <p style="margin:0 0 .5rem">Escale réussie = une <strong>récompense</strong> : une blague ou un mini-jeu. Aux portes de Rome : le plan du chapitre, deux frises et le défi final.</p>
+ <p class="note">Durée : environ 1 h 30 à 2 h en tout. Mieux vaut voyager en plusieurs fois : vous retiendrez davantage en revenant à quelques jours d'intervalle.</p>
+ <div class="row"><button class="pri" data-go="${p>N?(p===N+2?'roma':'portes'):p}">${p===0&&!st(S[0].id).g?'Larguer les amarres →':'Reprendre la mer →'}</button></div></div>`);
+}
+
+function stepBar(s){
+ return `<div class="steps">${STEPS.map((t,k)=>`<button data-step="${k}" class="${k===step?'on':''}">${k?k+' · ':''}${t[0]}${pass(s.id,k)?' ✓':''}</button>`).join('')}<button data-step="5" class="rwt ${step===5?'on':''}" ${done(s.id)?'':'disabled title="Réussissez les 4 épreuves pour l\'ouvrir"'}>★ Récompense</button></div>`;
+}
+function stationV(i){
+ const s=S[i],im=IMG[s.id];
+ const head=`<p class="kick">Escale ${i+1} sur ${N} · ${ST[i][0]} (${ST[i][1]}) · Partie ${s.part}. ${PARTS[s.part]}</p><h2>${s.id} ${s.t}</h2>`;
+ let b=stepBar(s)+'<div class="work">';
+ if(step>0&&step<5)b+=`<p class="note"><strong>${STEPS[step][1].split(':')[0]}</strong> :${STEPS[step][1].split(':').slice(1).join(':')}</p>`;
+ const nxt=step<4?`<button class="pri" data-step="${step+1}">Étape suivante : ${STEPS[step+1][0]} →</button>`:'';
+ if(step===0){
+  b+=`<div class="lire${im?'':' solo'}${s.pts.join('').length>720?' dense':''}">${im?`<figure class="${im[4]?'tall':''}"><img src="img/${im[0]}.jpg" alt="${im[1]}"><figcaption>${im[1]} <a href="${im[3]}" target="_blank" rel="noopener">${im[2]}, Wikimedia Commons</a></figcaption></figure>`:''}
+  <div id="read"><ul>${s.pts.map(p=>`<li>${rich(p)}</li>`).join('')}</ul></div></div>
+  <div class="row"><button id="mask">Masquer les mots-clés</button><button class="pri" data-step="1">J'ai lu, je mémorise →</button><span class="note" style="margin:0">Astuce : masquez les mots-clés, retrouvez-les de mémoire, puis cliquez dessus pour les révéler.</span></div>`;
+ }else if(step===1){
+  const ans=[...s.gap.matchAll(/\{(.+?)\}/g)].map(m=>m[1]),opts=shuf([...new Set(ans)]);let k=0;
+  b+=`<div class="gap" id="gap" data-ans='${JSON.stringify(ans).replace(/'/g,'&#39;')}'>${s.gap.replace(/\{(.+?)\}/g,()=>`<select data-a="${k++}" aria-label="Mot manquant"><option value="">……</option>${opts.map(o=>`<option>${o}</option>`).join('')}</select>`)}</div>
+  <p class="msg" id="gm"></p><div class="row"><button class="pri" id="chk">Vérifier</button><button data-step="0">Relire le cours</button></div>`;
+ }else if(step===2||step===3){
+  b+=quizV(step===2?s.q:s.app,2,nxt);
+ }else if(step===4){
+  const A=s.ana;
+  b+=`<p style="margin:0 0 .6rem;font-weight:700">${A.i}</p><ul class="list two" id="ana">${shuf(A.it.map((x,k)=>[x,k])).map(([x,k])=>`<li class="cl" data-k="${k}"><select aria-label="Catégorie"><option value="">Classer…</option>${A.c.map((c,ci)=>`<option value="${ci}">${c}</option>`).join('')}</select><span>${x[0]}</span></li>`).join('')}</ul>
+  <p class="msg" id="am"></p><div class="row"><button class="pri" id="achk">Vérifier</button><button data-step="0">Relire le cours</button></div>`;
+ }else b+=rewardV(i);
+ return shell(i,head,b+'</div>');
+}
+function quizV(L,need,nxt){
+ if(!qs||QL!==L){QL=L;qs=[];qi=0}
+ if(qi>=L.length){const n=qs.filter(Boolean).length,ok=n>=need;
+  return `<p class="score">${n} / ${L.length}</p><p class="msg ${ok?'ok':'ko'}">${ok?(done(S[at].id)?'Escale terminée : ouvrez votre récompense !':'Bravo, épreuve validée !'):'Relisez le cours et recommencez.'}</p>
+  <div class="row"><button id="redo">Recommencer</button>${ok&&done(S[at].id)?'<button class="pri" data-step="5">★ Ouvrir la récompense</button>':nxt}</div>`}
+ const q=L[qi];
+ return `<p class="qn">Question ${qi+1} / ${L.length}</p><p class="qq">${q[0]}</p><div class="opts" id="quiz">${shuf(q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button data-j="${j}">${o}</button>`).join('')}</div>
+ <div class="dots">${L.map((_,k)=>`<i class="${k<qs.length?(qs[k]?'g':'b'):k===qi?'c':''}"></i>`).join('')}</div><p class="msg" id="qm"></p><div class="row" id="qnext"></div>`;
+}
+
+const GK=[['Α','A'],['Β','B'],['Γ','G'],['Δ','D'],['Ε','E'],['Ζ','Z'],['Η','Ê'],['Θ','TH'],['Ι','I'],['Κ','K'],['Λ','L'],['Μ','M'],['Ν','N'],['Ξ','X'],['Ο','O'],['Π','P'],['Ρ','R'],['Σ','S'],['Τ','T'],['Υ','U'],['Φ','PH'],['Χ','KH'],['Ψ','PS'],['Ω','Ô']];
+function rewardV(i){
+ const r=REW[i],next=i<N-1?`<button class="pri" data-go="${i+1}">Reprendre la mer vers ${ST[i+1][0]} →</button>`:`<button class="pri" data-go="portes">Rejoindre les portes de Rome →</button>`;
+ let c='';
+ if(r.k==='joke')c=`<p class="rwh">Une blague pour la traversée</p><p class="joke">${r.q}</p><div><button id="chute">Voir la chute</button></div><p class="chute" id="ch" hidden>${r.a}</p>`;
+ if(r.k==='memory'){mem=mem||{cards:shuf(r.pairs.flatMap((p,k)=>[{t:p[0],k},{t:p[1],k}])),up:[],ok:[],tries:0};
+  c=`<p class="rwh">Mini-jeu : ${r.title}</p><p class="note">${r.intro}</p><div class="mem" id="mem">${mem.cards.map((x,n)=>`<button data-m="${n}" class="${mem.ok.includes(x.k)?'ok':mem.up.includes(n)?'up':''}">${mem.ok.includes(x.k)||mem.up.includes(n)?x.t:'Ω'}</button>`).join('')}</div><p class="msg ${mem.ok.length===r.pairs.length?'ok':''}" id="mm">${mem.ok.length===r.pairs.length?`Bravo, toutes les paires trouvées en ${mem.tries} essais ! Démocratie = le pouvoir (kratos) du peuple (dêmos).`:`Essais : ${mem.tries}`}</p>`}
+ if(r.k==='greek')c=`<p class="rwh">Mini-jeu : l'alphabet grec</p><p class="note">Sur une stèle de l'Agora, deux mots sont gravés en lettres grecques. Déchiffrez-les avec l'alphabet ci-dessous.</p>
+  <div class="code" style="white-space:normal">${GK.map(([g,l])=>`${g} = ${l}`).join(' · ')}</div>
+  <div class="grid2"><label><span class="secret">ΔΗΜΟΣ</span><input class="txt" id="gk1" aria-label="Premier mot déchiffré" placeholder="Votre réponse"></label><label><span class="secret">ΚΡΑΤΟΣ</span><input class="txt" id="gk2" aria-label="Second mot déchiffré" placeholder="Votre réponse"></label></div>
+  <div class="row" style="margin-top:.4rem"><button class="pri" id="gkb">Vérifier</button></div><p class="msg" id="gkm"></p>`;
+ if(r.k==='cesar'){const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  c=`<p class="rwh">Mini-jeu : le code de César</p><p class="note">Jules César chiffrait ses messages en décalant chaque lettre de 3 rangs : A devient D, B devient E… Déchiffrez ce message reçu à Ostie :</p>
+  <p class="secret">WRXV OHV FKHPLQV PHQHQW D URPH</p>
+  <div class="code">Chiffré : ${[...AB].map(x=>AB[(AB.indexOf(x)+3)%26]).join(' ')}<br>Clair :&nbsp;&nbsp;&nbsp;${[...AB].join(' ')}</div>
+  <div class="row" style="margin-top:0;flex-wrap:nowrap"><input class="txt" id="cz" aria-label="Votre message déchiffré" placeholder="Votre réponse"><button class="pri" id="czb">Vérifier</button></div><p class="msg" id="czm"></p>`}
+ return `<div id="rw">${c}</div><div class="row">${next}</div>`;
+}
+
+function portesV(){
+ const head=`<p class="kick">Les portes de Rome · les dernières épreuves</p><h2>Les gardes vous attendent</h2>`;
+ let b=`<div class="sub">${[['plan','Le plan du chapitre',P.plan],['g','Frise : la Grèce',P.friseg],['r','Frise : Rome',P.friser],['defi','Le défi final',(P.best||0)>=8]].map(([k,t,d])=>`<button data-sub="${k}" class="${sub===k?'on':''}">${t}${d?' ✓':''}</button>`).join('')}${finished()?'<button class="pri" data-go="roma">Entrer dans Rome →</button>':''}</div><div class="work">`;
+ if(sub==='plan'){planO=planO||shuf(S.map(s=>s.id));
+  b+=`<p class="note">Le chapitre a trois parties : <strong>I. ${PARTS.I}</strong> ; <strong>II. ${PARTS.II}</strong> ; <strong>III. ${PARTS.III}</strong>. Choisissez la place de chaque titre.</p><ul class="list tight" id="pl">${planO.map(id=>`<li class="cl" data-id="${id}"><select aria-label="Place du titre"><option value="">Place…</option>${S.map(x=>`<option>${x.id}</option>`).join('')}</select><span>${S.find(s=>s.id===id).t}</span></li>`).join('')}</ul>
+  <p class="msg" id="pm"></p><div class="row"><button class="pri" id="pchk">Vérifier</button></div>`}
+ if(sub==='g'||sub==='r'){const EV=EVS[sub].ev;order=order&&order.length===EV.length&&order.k===sub?order:Object.assign(shuf(EV.map((_,i)=>i)),{k:sub});
+  b+=`<p class="note">Du plus ancien (en haut) au plus récent (en bas). Les dates des bons placements s'affichent après vérification.</p><ol class="list tight" id="fl">${order.map((k,i)=>`<li data-k="${k}"><span>${EV[k][1]}<span class="yr" hidden> · ${yr(EV[k][0])}</span></span><span class="mv"><button data-up="${i}" aria-label="Monter">↑</button><button data-dn="${i}" aria-label="Descendre">↓</button></span></li>`).join('')}</ol>
+  <p class="msg" id="fmm"></p><div class="row"><button class="pri" id="fchk">Vérifier</button><button id="fmix">Mélanger</button></div>`}
+ if(sub==='defi')b+=defiV();
+ return shell('portes',head,b+'</div>');
+}
+function defiV(){
+ if(!D){const pool=S.flatMap(s=>[...s.q,...s.app].map(q=>({s:s.id,q})));D={qs:shuf(pool).slice(0,10),i:0,ok:0}}
+ if(D.i>=10){P.best=Math.max(P.best||0,D.ok);save();
+  return `<p class="score">${D.ok} / 10</p><p>${D.ok>=8?'Excellent, les gardes vous saluent !':D.ok>=5?'Presque ! Il faut 8 / 10 : revoyez les escales les moins sûres et retentez.':'Reprenez quelques escales du voyage, puis retentez le défi.'}</p><div class="row"><button class="pri" id="again">Nouveau défi</button>${D.ok>=8&&finished()?'<button class="pri" data-go="roma">Entrer dans Rome →</button>':''}</div>`}
+ const c=D.qs[D.i];
+ return `<p class="qn">Question ${D.i+1} / 10 · partie ${c.s} · 8 bonnes réponses pour passer</p><p class="qq">${c.q[0]}</p><div class="opts" id="dop">${shuf(c.q[1].map((o,j)=>[o,j])).map(([o,j])=>`<button data-j="${j}">${o}</button>`).join('')}</div><p class="msg" id="dm"></p>`;
+}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function romaV(){
+ const n=P.name||'';const d=new Date();
+ return shell('roma',`<p class="kick">Arrivée · Roma</p><h2>Bienvenue à Rome, voyageur !</h2>`,
+ `<div class="work"><div class="cols"><div><div class="row" style="margin:0 0 .6rem;padding:0"><label for="nm">Votre nom pour le diplôme</label><input class="txt" style="max-width:16rem;text-transform:none" id="nm" value="${esc(n)}"></div>
+ <div class="dipl"><p style="margin:0">Le Sénat et le peuple romain déclarent que</p><p class="big" id="dn">${n?esc(n):'…………'}</p><p style="margin:0">a navigué de Marathon à Roma et maîtrise le chapitre <strong>« Méditerranée antique : les empreintes grecques et romaines »</strong>.</p><p class="big" style="font-size:clamp(1.3rem,3.4vh,2rem)">Civis Romanus sum</p><p class="note" style="margin:0">« Je suis citoyen romain » · le ${d.toLocaleDateString('fr-FR')} · meilleur défi : ${P.best||0} / 10</p></div>
+ <p class="note" style="margin:.4rem 0 0">Faites une capture d'écran de votre diplôme pour le montrer à votre professeur.</p></div>
+ <div><p class="rwh">À retenir pour toujours</p><ul style="margin:0 0 .6rem;padding-left:1.1em"><li><b>Athènes</b> : un modèle de cohésion entre citoyens, mais un système politique fermé.</li><li><b>Rome</b> : une organisation qui a fait vivre ensemble de nombreux peuples, grâce à la romanisation et à sa puissance militaire.</li></ul>
+ <p class="rwh">Dernière blague</p><p class="joke" style="font-size:1.1rem">Que dit un voyageur qui arrive enfin à Rome après une si longue traversée ?</p><button id="chute">Voir la chute</button><p class="chute" id="ch" hidden>« Veni, vidi… vidé ! » (Je suis venu, j'ai vu… et je suis épuisé !) César, lui, disait « Veni, vidi, vici » : je suis venu, j'ai vu, j'ai vaincu.</p></div></div></div>`);
+}
+
+/* ---------- interactions ---------- */
+const mapClick=e=>{const g=e.target.closest('.nd');if(!g)return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();const k=g.dataset.go;goTo(/^\d$/.test(k)?+k:k)};
+$('#map').addEventListener('click',mapClick);$('#map').addEventListener('keydown',mapClick);
+const norm=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+V.addEventListener('click',e=>{
+ const t=e.target.closest('button,b');if(!t)return;
+ if(t.tagName==='B'){if(t.closest('.hide'))t.classList.add('seen');return}
+ if(t.dataset.go!=null){const k=t.dataset.go;return goTo(/^\d$/.test(k)?+k:k)}
+ if(t.dataset.step!=null){step=+t.dataset.step;qs=null;qi=0;mem=null;return render()}
+ if(t.dataset.sub){sub=t.dataset.sub;return render()}
+ const s=typeof at==='number'?S[at]:null;
+ if(t.id==='mask'){const r=$('#read');r.classList.toggle('hide');r.querySelectorAll('b').forEach(b=>b.classList.remove('seen'));t.textContent=r.classList.contains('hide')?'Afficher les mots-clés':'Masquer les mots-clés';return}
+ if(t.id==='chk'){const ans=JSON.parse($('#gap').dataset.ans);let ok=0;
+  V.querySelectorAll('#gap select').forEach(sl=>{const g=sl.value===ans[sl.dataset.a];sl.className=g?'good':'bad';ok+=g});
+  const m=$('#gm');if(ok===ans.length){st(s.id).g=true;save();refreshSteps();m.className='msg ok';m.innerHTML='Parfait, tout est juste ! <button class="pri" data-step="2" style="margin-left:8px">Étape suivante : Comprendre →</button>'}
+  else{m.className='msg ko';m.textContent=`${ok} / ${ans.length} bonnes réponses. Corrigez les cases en rouge.`}return}
+ if(t.id==='achk'){const A=s.ana;let ok=0;
+  V.querySelectorAll('#ana li').forEach(li=>{const sl=li.querySelector('select'),g=sl.value!==''&&+sl.value===A.it[+li.dataset.k][1];li.className='cl '+(g?'good':'bad');ok+=g});
+  const m=$('#am');if(ok===A.it.length){st(s.id).n=true;save();refreshSteps();m.className='msg ok';m.innerHTML=done(s.id)?'Analyse réussie : l\'escale est terminée ! <button class="pri" data-step="5" style="margin-left:8px">★ Ouvrir la récompense</button>':'Analyse réussie ! Il vous reste des épreuves sans ✓ pour terminer l\'escale.'}
+  else{m.className='msg ko';m.textContent=`${ok} / ${A.it.length} bien classés. Réfléchissez au lien entre les éléments en rouge, puis corrigez.`}return}
+ if(t.closest('#quiz')){const box=$('#quiz');if(box.dataset.d)return;box.dataset.d=1;
+  const good=t.dataset.j==='0';t.classList.add(good?'good':'bad');if(!good)box.querySelector('[data-j="0"]').classList.add('good');
+  qs.push(good);const last=qs.length===QL.length;
+  if(last){const n=qs.filter(Boolean).length,x=st(s.id),key=step===2?'q':'a';x[key]=Math.max(x[key]||0,n);save();refreshSteps()}
+  $('#qm').className='msg '+(good?'ok':'ko');$('#qm').textContent=good?'Bonne réponse !':'Pas tout à fait : la bonne réponse est en vert.';
+  $('#qnext').innerHTML=`<button class="pri" id="qgo">${last?'Voir mon score →':'Question suivante →'}</button>`;$('#qgo').focus();return}
+ if(t.id==='qgo'){qi++;return render()}
+ if(t.id==='redo'){qs=null;qi=0;return render()}
+ if(t.id==='chute'){$('#ch').hidden=false;t.hidden=true;return}
+ if(t.dataset.m!=null){const n=+t.dataset.m,c=mem.cards[n];if(mem.ok.includes(c.k)||mem.up.includes(n)||mem.up.length===2)return;mem.up.push(n);
+  const re=()=>{const tmp=document.createElement('div');tmp.innerHTML=rewardV(at);$('#rw').replaceWith(tmp.firstElementChild)};
+  if(mem.up.length===2){mem.tries++;const [a,b]=mem.up.map(x=>mem.cards[x]);if(a.k===b.k){mem.ok.push(a.k);mem.up=[];re()}else{re();setTimeout(()=>{mem.up=[];re()},1000)}}else re();return}
+ if(t.id==='gkb'){const a=norm($('#gk1').value),b=norm($('#gk2').value),ok1=a==='DEMOS',ok2=b==='KRATOS'||b==='CRATOS';$('#gk1').className='txt '+(ok1?'good':'bad');$('#gk2').className='txt '+(ok2?'good':'bad');const m=$('#gkm');
+  if(ok1&&ok2){m.className='msg ok';m.textContent='Bravo : DÊMOS, le peuple, et KRATOS, le pouvoir. Ensemble, ils donnent « démocratie » : le pouvoir du peuple.'}else{m.className='msg ko';m.textContent='Pas encore… Cherchez chaque lettre grecque dans le tableau. Attention : Η se lit Ê.'}return}
+ if(t.id==='czb'){const v=norm($('#cz').value);const m=$('#czm');
+  if(v==='TOUSLESCHEMINSMENENTAROME'){m.className='msg ok';m.textContent='Message déchiffré : « Tous les chemins mènent à Rome ». César serait fier de vous !'}else{m.className='msg ko';m.textContent='Pas encore… Cherchez chaque lettre dans la ligne du haut et lisez celle qui est juste en dessous.'}return}
+ if(t.dataset.up!=null||t.dataset.dn!=null){const i=+(t.dataset.up??t.dataset.dn),j=t.dataset.up!=null?i-1:i+1;if(j<0||j>=order.length)return;[order[i],order[j]]=[order[j],order[i]];render();V.querySelector(`[data-${t.dataset.up!=null?'up':'dn'}="${j}"]`)?.focus();return}
+ if(t.id==='fmix'){order=null;return render()}
+ if(t.id==='fchk'){const n=EVS[sub].ev.length;let ok=0;V.querySelectorAll('#fl li').forEach((li,i)=>{const g=+li.dataset.k===i;li.className=g?'good':'bad';ok+=g;if(g)li.querySelector('.yr').hidden=false});
+  const m=$('#fmm');if(ok===n){P['frise'+sub]=true;save();refresh();m.className='msg ok';m.textContent='Chronologie parfaite : épreuve réussie !'}else{m.className='msg ko';m.textContent=`${ok} / ${n} événements bien placés.`}return}
+ if(t.id==='pchk'){let ok=0;V.querySelectorAll('#pl li').forEach(li=>{const g=li.querySelector('select').value===li.dataset.id;li.className='cl '+(g?'good':'bad');ok+=g});
+  const m=$('#pm');if(ok===N){P.plan=true;save();refresh();m.className='msg ok';m.textContent='Plan reconstitué : épreuve du plan réussie !'}else{m.className='msg ko';m.textContent=`${ok} / ${N} titres bien placés.`}return}
+ if(t.closest('#dop')){if(D.lock)return;D.lock=1;const g=t.dataset.j==='0';t.classList.add(g?'good':'bad');if(!g)V.querySelector('#dop [data-j="0"]').classList.add('good');if(g)D.ok++;
+  const m=$('#dm');m.className='msg '+(g?'ok':'ko');m.textContent=g?'Bonne réponse !':'Pas tout à fait…';setTimeout(()=>{D.i++;D.lock=0;render()},g?900:1800);return}
+ if(t.id==='again'){D=null;return render()}
+});
+function refreshSteps(){refresh();const bar=V.querySelector('.steps');if(bar&&typeof at==='number'){const tmp=document.createElement('div');tmp.innerHTML=stepBar(S[at]);bar.replaceWith(tmp.firstElementChild)}}
+V.addEventListener('change',e=>{if(e.target.tagName==='SELECT'){e.target.className='';const li=e.target.closest('li');if(li)li.className=li.classList.contains('cl')?'cl':''}});
+V.addEventListener('input',e=>{if(e.target.id==='nm'){P.name=e.target.value.slice(0,60);save();$('#dn').textContent=P.name||'…………'}});
+$('#tcb').addEventListener('click',()=>{const ok=$('#tc').value.trim().toUpperCase()==='SPQR';$('#fm').textContent=ok?'Accès libre activé.':'Code incorrect.';if(ok){P.free=true;save();refresh()}});
+let rs=0;$('#rst').addEventListener('click',e=>{if(!rs){rs=1;e.target.textContent='Cliquez encore pour tout effacer';setTimeout(()=>{rs=0;e.target.textContent='Recommencer le voyage'},4000);return}
+ P={};save();mem=null;D=null;order=null;planO=null;at='start';rs=0;e.target.textContent='Recommencer le voyage';render()});
+render();
+}
+</script>
+</body>
+</html>
